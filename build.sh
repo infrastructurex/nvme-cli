@@ -17,12 +17,12 @@ cd /build/nvme-cli || exit
 make "-j$(nproc)" static || exit
 
 echo Packaging nvme-cli ...
-mkdir -p /export/usr/bin
+mkdir -p /export/usr/sbin
 cd /export || exit
 
-cp /build/nvme-cli/.build/nvme usr/bin
-chmod 755 usr/bin/nvme
-upx usr/bin/nvme
+cp /build/nvme-cli/.build/nvme usr/sbin
+chmod 755 usr/sbin/nvme
+upx usr/sbin/nvme
 
 mkdir legal
 cat > legal/nvme-cli<< EOF
