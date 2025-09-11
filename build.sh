@@ -15,10 +15,7 @@ mv nvme-cli-$VERSION nvme-cli
 echo Building nvme-cli ...
 cd /build/nvme-cli
 
-sed -i -E "/^sources \+= \[/,/^\]/c\
-sources += [\
-  'plugins/amzn/amzn-nvme.c'\
-]" plugins/meson.build
+echo "sources += [ 'plugins/amzn/amzn-nvme.c' ]" > plugins/meson.build
 cat plugins/meson.build
 find plugins -mindepth 1 -maxdepth 1 -type d ! -name amzn ! -name feat ! -name lm ! -name ocp ! -name solidigm ! -name sed -exec rm -rf {} +
 
